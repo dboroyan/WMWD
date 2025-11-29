@@ -1,0 +1,101 @@
+# WMWD Forecasters Configuration
+# Based on Feb 2025 Trust Tree
+
+trust_tree:
+  - name: "Willy C"
+    handle: "@weatherwilly"
+    notes: "Consistently accurate, reliable forecaster"
+
+  - name: "Tucker Antico"
+    handle: "@TuckerAntico"
+    notes: "Strong track record"
+
+  - name: "Eric Fisher"
+    handle: "@EricFisher"
+    notes: "Veteran meteorologist"
+
+  - name: "Scary Terry"
+    handle: "@TerryWBZ"
+    notes: "Nails storm transitions"
+
+  - name: "1DegreeOutside"
+    handle: "@1DegreeOutside"
+    notes: "Reliable predictions"
+
+watch_list:
+  - name: "NWS Boston"
+    handle: "@NWSBoston"
+    notes: "Official NWS forecasts"
+
+  - name: "Wankem wankum"
+    handle: "@wankemwankum"
+    notes: "Under observation"
+
+  - name: "Lclimateguy"
+    handle: "@Lclimateguy"
+    notes: "Monitoring accuracy"
+
+  - name: "WillyWeather"
+    handle: "@WillyWeather"
+    notes: "Needs more data"
+
+fire:
+  - name: "Apple Weather App"
+    handle: ""
+    notes: "Consistently unreliable"
+
+  - name: "Owen"
+    handle: "@Owen"
+    notes: "Poor track record"
+
+  - name: "SNEX Guy"
+    handle: "@SNEXGuy"
+    notes: "Fire into the sun tier"
+
+  - name: "Weather Model Tweeters"
+    handle: ""
+    notes: "Everyone who tweets weather models"
+
+  - name: "Farmer's Almanac"
+    handle: ""
+    notes: "Not reliable for specific events"
+
+  - name: "Mike Mosco"
+    handle: "@MikeMosco"
+    notes: "Fire tier forecaster"
+
+# Grading criteria
+grading:
+  snow:
+    A_range: 1.0  # ±1 inch
+    B_range: 2.0  # ±2 inches
+    C_range: 3.0  # ±3 inches
+    D_range: 4.0  # ±4 inches
+    # More than ±4 inches = F
+
+  temperature:
+    A_range: 3    # ±3 degrees
+    B_range: 5    # ±5 degrees
+    C_range: 8    # ±8 degrees
+    D_range: 10   # ±10 degrees
+
+  # Score calculation (0-100)
+  # 100-95: A+
+  # 94-90: A
+  # 89-85: A-
+  # 84-80: B+
+  # 79-75: B
+  # 74-70: B-
+  # 69-65: C+
+  # 64-60: C
+  # 59-55: C-
+  # 54-50: D+
+  # 49-45: D
+  # 44-40: D-
+  # 39-0:  F
+
+# Tier thresholds for auto-promotion/demotion
+tier_thresholds:
+  trust_tree_min: 85    # Must maintain 85+ avg to stay in trust tree
+  watch_list_min: 60    # Below 60 avg goes to fire
+  promotion_events: 5    # Minimum events before considering promotion
